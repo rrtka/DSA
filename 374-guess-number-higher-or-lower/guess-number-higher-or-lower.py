@@ -18,4 +18,3 @@ class Solution:
                 stop=mid-1
             else:
                 start=mid+1
-        return mid
