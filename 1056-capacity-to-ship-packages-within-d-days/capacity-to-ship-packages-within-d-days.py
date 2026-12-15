@@ -15,6 +15,6 @@ class Solution:
             if mindays>days:
                 start=mid+1
             else:
-                m=min(m,mid)
+                m=mid
                 stop=mid-1
         return m
