@@ -1,6 +1,13 @@
-class Solution(object):
-    def deleteAndEarn(self, nums):
-        points, prev, curr = collections.Counter(nums), 0, 0
-        for value in range(10001):
-            prev, curr = curr, max(prev + value * points[value], curr)
-        return curr
+class Solution:
+    def deleteAndEarn(self, nums: List[int]) -> int:
+        maxv=max(nums)
+        fre=[0]*(1+maxv)
+        for num in nums:
+            fre[num]+=1
+        prev2=0
+        prev1=fre[1]
+        for i in range(2,maxv+1):
+            curr=max(prev1,prev2+fre[i]*i)
+            prev2=prev1
+            prev1=curr
+        return prev1
